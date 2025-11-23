@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-мессенджер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Веб-мессенджер</h1>
+            <div class="status-indicator">
+                <span id="users-count">0</span> пользователей онлайн
+                <span id="connection-status" class="connection-status"></span>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <aside class="users-sidebar">
+                <h3>Участники</h3>
+                <ul id="users-list"></ul>
+            </aside>
+
+            <main class="chat-main">
+                <div id="messages-container" class="messages-container"></div>
+                
+                <div class="message-input-container">
+                    <form id="message-form" class="message-form">
+                        <input 
+                            type="text" 
+                            id="message-input" 
+                            placeholder="Введите сообщение..." 
+                            maxlength="500"
+                            autocomplete="off"
+                            disabled
+                        >
+                        <button type="submit" disabled>Отправить</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+
+        <!-- Модальное окно для входа -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <h2>Вход в мессенджер</h2>
+                <div class="server-config">
+                    <label for="server-url">URL сервера:</label>
+                    <input 
+                        type="text" 
+                        id="server-url" 
+                        value="wss://your-backend.herokuapp.com"
+                        placeholder="wss://ваш-сервер.herokuapp.com"
+                    >
+                    <small>Используйте бесплатный хостинг для бэкенда (Heroku, Render и т.д.)</small>
+                </div>
+                <form id="login-form">
+                    <input 
+                        type="text" 
+                        id="username-input" 
+                        placeholder="Введите ваше имя" 
+                        maxlength="20"
+                        required
+                    >
+                    <button type="submit">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
